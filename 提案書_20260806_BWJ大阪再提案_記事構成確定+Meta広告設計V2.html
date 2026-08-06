@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ケーズスタイル様 BWJ大阪 再提案（記事構成確定・Meta広告設計V2）| エステティック通信</title>
+<style>
+  :root {
+    --tiffany:       #63C4BE;
+    --tiffany-dark:  #3D9E98;
+    --tiffany-light: #EDFBFA;
+    --navy:          #1a1a2e;
+    --navy2:         #16213e;
+    --accent:        #e8916a;
+    --white:         #FFFFFF;
+    --offwhite:      #FAFAF9;
+    --gray-light:    #F3F3F1;
+    --gray-mid:      #E1E1DE;
+    --gray:          #8A8A8A;
+    --text:          #262626;
+    --text-light:    #666666;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+    color: var(--text); background: var(--offwhite); line-height: 1.85; font-size: 15px;
+  }
+  .cover {
+    min-height: 86vh; background: linear-gradient(160deg, #fff 0%, #f2fbfa 55%, #e4f7f5 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 70px 40px; position: relative; overflow: hidden;
+    border-bottom: 4px solid var(--tiffany);
+  }
+  .cover::before { content: ''; position: absolute; top:0; left:0; right:0; height:6px; background: var(--tiffany); }
+  .cover-chip { font-size: 10.5px; font-weight: 700; letter-spacing: 0.3em; color: var(--tiffany-dark); border: 1px solid var(--tiffany); padding: 5px 18px; margin-bottom: 26px; }
+  .cover-client { font-size: 14px; color: var(--gray); letter-spacing: 0.15em; margin-bottom: 14px; }
+  .cover-title { font-size: clamp(24px, 4.6vw, 42px); font-weight: 800; color: var(--text); line-height: 1.45; letter-spacing: 0.02em; margin-bottom: 16px; }
+  .cover-title span { color: var(--tiffany-dark); }
+  .cover-sub { font-size: clamp(13px, 1.8vw, 15px); color: var(--text-light); margin-bottom: 34px; line-height: 1.9; max-width: 680px; }
+  .cover-agenda { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; }
+  .cover-agenda .card { background: var(--white); border: 1px solid var(--gray-mid); border-top: 4px solid var(--tiffany); padding: 16px 22px; text-align: left; max-width: 280px; box-shadow: 0 2px 12px rgba(99,196,190,0.10); }
+  .cover-agenda .num { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; color: var(--tiffany-dark); margin-bottom: 6px; }
+  .cover-agenda .ttl { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.6; }
+  .cover-date { font-size: 11px; color: var(--gray); letter-spacing: 0.15em; }
+  .update-badge { display:inline-block; background: var(--tiffany-dark); color:#fff; font-size:11px; font-weight:700; padding:4px 14px; letter-spacing:.05em; margin-bottom:18px; }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 64px 40px; }
+  .sec { padding: 56px 0; border-bottom: 1px solid var(--gray-mid); }
+  .sec:last-child { border-bottom: none; }
+  .sec-label { font-size: 11px; font-weight: 700; letter-spacing: 0.3em; color: var(--tiffany-dark); margin-bottom: 10px; text-transform: uppercase; }
+  .sec-title { font-size: clamp(19px, 2.6vw, 26px); font-weight: 800; color: var(--text); margin-bottom: 20px; line-height: 1.5; }
+  .sec-lead { color: var(--text-light); margin-bottom: 28px; max-width: 740px; }
+
+  .decided-box { background: var(--tiffany-light); border-left: 4px solid var(--tiffany); padding: 16px 20px; font-size: 13px; color: var(--text); margin-bottom: 24px; }
+  .decided-box b { color: var(--tiffany-dark); }
+
+  table.spec { width: 100%; border-collapse: collapse; margin-bottom: 8px; font-size: 13.5px; }
+  table.spec th { background: var(--gray-light); text-align: left; padding: 10px 14px; font-weight: 700; color: var(--text); width: 160px; white-space: nowrap; vertical-align: top; }
+  table.spec td { padding: 10px 14px; border-bottom: 1px solid var(--gray-mid); vertical-align: top; }
+  table.spec tr:last-child td { border-bottom: none; }
+
+  /* ===== 紙面ラフ ===== */
+  .page-mock {
+    background: #fff; border: 1px solid var(--gray-mid); box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    max-width: 520px; margin: 0 auto 34px; aspect-ratio: 210/297; display: flex; flex-direction: column;
+  }
+  .pm-row { border-bottom: 1px dashed var(--gray-mid); position: relative; padding: 14px 16px; }
+  .pm-row:last-child { border-bottom: none; }
+  .pm-row .pm-tag { position:absolute; top:6px; right:10px; font-size:9px; color: var(--gray); letter-spacing:.05em; }
+  .pm-row.r1 { flex: 2; background: linear-gradient(135deg, #fff 0%, var(--tiffany-light) 100%); display:flex; gap:10px; align-items:center; }
+  .pm-row.r1 .pm-textcol { flex: 1.3; }
+  .pm-row.r1 .pm-kicker { font-size: 9.5px; color: var(--tiffany-dark); font-weight:700; letter-spacing:.1em; margin-bottom:6px; }
+  .pm-row.r1 .pm-title { font-size: 14px; font-weight:800; line-height:1.5; color: var(--text); margin-bottom:8px; }
+  .pm-row.r1 .pm-sub { font-size: 9.5px; color: var(--text-light); line-height:1.6; }
+  .pm-row.r1 .pm-imgcol { flex: 1; display:flex; flex-direction:column; gap:5px; }
+  .pm-row.r1 .pm-photo { background: var(--tiffany); opacity:.15; height:42px; border:1px dashed var(--tiffany-dark); display:flex; align-items:center; justify-content:center; font-size:9px; color: var(--tiffany-dark); text-align:center; }
+  .pm-row.r1 .pm-spec { background:#fff; border:1px solid var(--gray-mid); font-size:7.5px; color:var(--text-light); padding:4px 6px; line-height:1.5; }
+
+  .pm-row.r2 { flex: 3; display:flex; gap: 10px; }
+  .pm-case { flex:1; border: 1px solid var(--gray-mid); padding: 8px; display:flex; flex-direction:column; }
+  .pm-case .pm-case-tag { font-size:9px; font-weight:700; color:#fff; background: var(--tiffany-dark); padding:2px 8px; display:inline-block; margin-bottom:6px; align-self:flex-start; }
+  .pm-case .pm-case-title { font-size:11.5px; font-weight:800; color: var(--text); margin-bottom:4px; }
+  .pm-case .pm-case-loc { font-size:9px; color: var(--gray); margin-bottom:6px; }
+  .pm-case .pm-photo-main { height:36px; background: var(--gray-light); border:1px dashed var(--gray-mid); font-size:8px; color:var(--gray); display:flex; align-items:center; justify-content:center; margin-bottom:4px; text-align:center; }
+  .pm-case .pm-photo-sub { height:22px; background: var(--gray-light); border:1px dashed var(--gray-mid); font-size:8px; color:var(--gray); display:flex; align-items:center; justify-content:center; margin-bottom:6px; text-align:center; }
+  .pm-case .pm-qa { font-size:8.5px; color: var(--text-light); line-height:1.5; }
+  .pm-case .pm-qa b { color: var(--text); }
+
+  .pm-row.r3 { flex: 1; background: var(--navy); color:#fff; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .pm-row.r3 .pm-cta-l { font-size: 11px; font-weight:800; line-height:1.5; }
+  .pm-row.r3 .pm-cta-l span { color: var(--tiffany); }
+  .pm-row.r3 .pm-cta-imgs { display:flex; gap:4px; margin-top:6px; }
+  .pm-row.r3 .pm-cta-img { flex:1; height:20px; background: rgba(255,255,255,0.12); border:1px dashed rgba(255,255,255,0.4); font-size:7px; display:flex; align-items:center; justify-content:center; text-align:center; color: rgba(255,255,255,0.75); }
+  .pm-qr-wrap { display:flex; flex-direction:column; align-items:center; gap:5px; flex-shrink:0; }
+  .pm-bubble { background:#fff; color: var(--navy); font-size:7px; font-weight:700; padding:3px 7px; border-radius:9px; position:relative; white-space:nowrap; }
+  .pm-bubble::after { content:''; position:absolute; bottom:-4px; left:50%; transform:translateX(-50%); border-width:4px 4px 0; border-style:solid; border-color:#fff transparent transparent; }
+  .pm-row.r3 .pm-qr { width:36px; height:36px; background: rgba(255,255,255,0.15); border:1px dashed rgba(255,255,255,0.5); font-size:7px; display:flex; align-items:center; justify-content:center; text-align:center; flex-shrink:0; }
+
+  .caption { text-align:center; font-size: 11.5px; color: var(--gray); margin-top: -18px; margin-bottom: 34px; letter-spacing: .05em; }
+
+  .case-detail { display:flex; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+  .case-detail .cd-card { flex:1 1 280px; background: var(--white); border:1px solid var(--gray-mid); border-top:4px solid var(--tiffany); padding: 22px 24px; }
+  .cd-card .cd-tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background: var(--tiffany-dark); padding:3px 12px; margin-bottom: 12px; letter-spacing:.05em; }
+  .cd-card .cd-headline { font-size: 16px; font-weight:800; color: var(--text); margin-bottom: 10px; }
+  .cd-card .cd-loc { font-size:11.5px; color: var(--gray); margin-bottom: 14px; }
+  .cd-card ul.qa { list-style:none; font-size: 12.5px; color: var(--text-light); }
+  .cd-card ul.qa li { margin-bottom: 8px; padding-left: 16px; position:relative; }
+  .cd-card ul.qa li::before { content:'Q.'; position:absolute; left:0; color: var(--tiffany-dark); font-weight:800; font-size:11px; }
+
+  .flow { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .flow .step { background: var(--tiffany-light); border: 1px solid var(--tiffany); color: var(--tiffany-dark); font-size: 12.5px; font-weight: 700; padding: 9px 15px; display: flex; align-items: center; gap: 8px; }
+  .flow .arrow { color: var(--gray); font-size: 14px; align-self: center; }
+
+  .ad-panel { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0f3460 100%); color: #fff; padding: 38px 34px; margin-bottom: 24px; position: relative; overflow: hidden; }
+  .ad-panel::before { content: ''; position: absolute; top: -70px; right: -70px; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+  .ad-panel-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; position: relative; z-index: 1;}
+  .ad-panel-head .budget { font-size: 28px; font-weight: 800; color: var(--tiffany); }
+  .ad-panel-head .label { font-size: 12.5px; color: rgba(255,255,255,0.7); letter-spacing: 0.05em; }
+  .ad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; position: relative; z-index: 1; }
+  .ad-grid .item .k { font-size: 10.5px; letter-spacing: 0.15em; color: rgba(255,255,255,0.5); margin-bottom: 6px; text-transform: uppercase; }
+  .ad-grid .item .v { font-size: 13.5px; font-weight: 700; line-height: 1.7; }
+
+  .creative-mock { display:flex; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .cm-card { text-align:center; }
+  .cm-card .cm-frame { background: linear-gradient(160deg, var(--tiffany) 0%, var(--tiffany-dark) 100%); border-radius: 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; position:relative; overflow:hidden; }
+  .cm-card .cm-frame.sq { width: 160px; height: 160px; }
+  .cm-card .cm-frame.v45 { width: 128px; height: 160px; }
+  .cm-frame .cm-booth { position:absolute; inset:14px; border:1.5px dashed rgba(255,255,255,0.5); display:flex; align-items:center; justify-content:center; font-size:9px; color: rgba(255,255,255,0.75); text-align:center; padding: 6px; }
+  .cm-frame .cm-copy { position:absolute; bottom:10px; left:10px; right:10px; font-size:10px; font-weight:800; text-align:left; line-height:1.4; }
+  .cm-card .cm-label { font-size: 11px; color: var(--text-light); margin-top: 8px; }
+
+  .tier-table th.t1 { color: var(--tiffany-dark); }
+  .kpi-row { display: flex; gap: 14px; flex-wrap: wrap; margin: 22px 0 6px; }
+  .kpi-card { flex: 1 1 140px; background: var(--white); border: 1px solid var(--gray-mid); text-align: center; padding: 18px 10px; }
+  .kpi-card .n { font-size: 21px; font-weight: 800; color: var(--tiffany-dark); }
+  .kpi-card .u { font-size: 11px; color: var(--gray); margin-top: 4px; }
+
+  .note-box { background: var(--tiffany-light); border-left: 4px solid var(--tiffany); padding: 16px 20px; font-size: 13px; color: var(--text); margin-top: 20px; }
+  ul.check { list-style: none; }
+  ul.check li { position: relative; padding-left: 22px; margin-bottom: 10px; }
+  ul.check li::before { content: '✓'; position: absolute; left: 0; color: var(--tiffany-dark); font-weight: 800; }
+  .action-list { background: var(--white); border: 1px solid var(--gray-mid); padding: 26px 30px; }
+  .action-list li { margin-bottom: 12px; font-size: 14px; }
+  .action-list li b { color: var(--tiffany-dark); }
+  .footer { text-align: center; padding: 40px; font-size: 11px; color: var(--gray); letter-spacing: 0.1em; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 40px 20px; }
+    .pm-row.r2 { flex-direction: column; }
+    .case-detail { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="update-badge">UPDATE — 制作方針ミーティング反映版</div>
+  <div class="cover-chip">CONFIDENTIAL PROPOSAL</div>
+  <div class="cover-client">株式会社ケーズスタイル 様</div>
+  <div class="cover-title">BWJ大阪 出展成果UPに向けた<br><span>記事構成確定＋Meta広告設計</span> 再提案</div>
+  <div class="cover-sub">8/6制作方針ミーティングで確定した紙面構成・デザイン方針（白ベース×ティファニーブルー）と、展示会集客のためのMeta広告運用設計をアップデートしてご提案します。</div>
+  <div class="cover-agenda">
+    <div class="card"><div class="num">PART 01</div><div class="ttl">雑誌記事 構成確定＋デザインラフ</div></div>
+    <div class="card"><div class="num">PART 02</div><div class="ttl">WEB・展示会クリエイティブ方針</div></div>
+    <div class="card"><div class="num">PART 03</div><div class="ttl">Meta広告 運用設計V2（配信エリア・クリエイティブ・KPI）</div></div>
+  </div>
+  <div class="cover-date">株式会社新東通信　エステティック通信編集部　2026.08.06</div>
+</div>
+
+<div class="wrap">
+
+  <!-- ===== PART01: 記事構成確定 ===== -->
+  <div class="sec">
+    <div class="sec-label">PART 01 — 記事構成</div>
+    <div class="sec-title">雑誌記事 構成の確定内容</div>
+    <div class="decided-box">
+      <b>確定事項：</b> 紙面は<b>白ベース×ティファニーブルー（BLOOMEAイメージカラー）</b>で統一。記事トーンは<b>UKAさんの記事トーン</b>を踏襲。3段構成（①タイトル＋商品紹介／②サロン取材2店舗／③BWJ大阪誘導）で、補助金訴求は紙面には入れずWeb限定とする。
+    </div>
+    <table class="spec">
+      <tr><th>掲載号</th><td>11月号（10/10発行）※エステティック通信は「月号＝前月10日発行」</td></tr>
+      <tr><th>メイン訴求</th><td>「世界特許体感へ」「高中低周波 同時（トリプル）出力」「WINBACKグループ」を軸に、展示会での体感訴求で構成（表現は最終調整中）</td></tr>
+      <tr><th>取材先</th><td>千葉・香川のサロン2店舗（首都圏より地方の方が「全国に広まっている」印象を訴求できるためあえて選定）</td></tr>
+      <tr><th>取材日程目安</th><td>ヒアリング項目送付・素材収集は<b>8/14（金）</b>目安で依頼</td></tr>
+      <tr><th>ヒアリング項目</th><td>5問（導入前後の変化・単価・顧客満足度・継続率・スタッフ研修等から5問構成）</td></tr>
+    </table>
+  </div>
+
+  <!-- ===== 紙面ラフ ===== -->
+  <div class="sec">
+    <div class="sec-label">PART 01 — デザインラフ</div>
+    <div class="sec-title">紙面レイアウト ラフイメージ（3段構成）</div>
+    <div class="sec-lead">白ベース×ティファニーブルーのアクセントで統一。上段2段でタイトル・商品訴求、中段2段でサロン取材（Q&A形式）、下段1段でBWJ大阪の無料体験・クオカード訴求へ誘導する構成です。</div>
+
+    <div class="page-mock">
+      <div class="pm-row r1">
+        <span class="pm-tag">2段</span>
+        <div class="pm-textcol">
+          <div class="pm-kicker">世界特許体感へ／ネオケア②</div>
+          <div class="pm-title">高中低周波トリプル出力。<br>WINBACKグループの新体感デバイス</div>
+          <div class="pm-sub">エステサロン向け／Blu-m-are Neo Care2（プロ・シグネチャー）簡易紹介</div>
+        </div>
+        <div class="pm-imgcol">
+          <div class="pm-photo">機器デバイス写真</div>
+          <div class="pm-spec">高周波・低周波・中周波トリプル出力／プロ・シグネチャー2グレード／深部加温対応</div>
+        </div>
+      </div>
+      <div class="pm-row r2">
+        <span class="pm-tag">2段</span>
+        <div class="pm-case">
+          <span class="pm-case-tag">導入事例1</span>
+          <div class="pm-case-title">客単価上昇！</div>
+          <div class="pm-case-loc">千葉県 ○○サロン</div>
+          <div class="pm-photo-main">サロン内観写真</div>
+          <div class="pm-photo-sub">施術イメージ写真</div>
+          <div class="pm-qa"><b>Q1〜Q5：</b>導入前後の変化／単価／満足度／継続率／スタッフ研修（5問形式）</div>
+        </div>
+        <div class="pm-case">
+          <span class="pm-case-tag">導入事例2</span>
+          <div class="pm-case-title">結果出しレベル向上！</div>
+          <div class="pm-case-loc">香川県 ○○サロン</div>
+          <div class="pm-photo-main">サロン内観写真</div>
+          <div class="pm-photo-sub">施術イメージ写真</div>
+          <div class="pm-qa"><b>Q1〜Q5：</b>導入前後の変化／単価／満足度／継続率／スタッフ研修（5問形式）</div>
+        </div>
+      </div>
+      <div class="pm-row r3">
+        <div class="pm-cta-l">
+          BWJ大阪で<span>驚きの体感</span>を。<br>無料体験＋来場者にクオカードプレゼント
+          <div class="pm-cta-imgs">
+            <div class="pm-cta-img">クオカード画像</div>
+            <div class="pm-cta-img">ブースイメージ画像</div>
+          </div>
+        </div>
+        <div class="pm-qr-wrap">
+          <div class="pm-bubble">体験予約はこちら</div>
+          <div class="pm-qr">QR<br>予約</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">▲ 紙面ラフ（A4イメージ）／実際の版面比率・文字量は編集時に調整</div>
+
+    <div class="case-detail">
+      <div class="cd-card">
+        <span class="cd-tag">導入事例1｜客単価上昇！</span>
+        <div class="cd-headline">単価アップと差別化を実現した舞台裏</div>
+        <div class="cd-loc">千葉県のサロン様（サロン内観写真を冒頭に、施術イメージ写真1枚を掲載予定）</div>
+        <ul class="qa">
+          <li>導入前後で何が一番変わりましたか</li>
+          <li>施術単価はどのように変化しましたか</li>
+          <li>お客様の満足度はどうですか</li>
+          <li>お客様の継続率に変化はありますか</li>
+          <li>スタッフの研修・習得はスムーズでしたか</li>
+        </ul>
+      </div>
+      <div class="cd-card">
+        <span class="cd-tag">導入事例2｜結果出しレベル向上！</span>
+        <div class="cd-headline">高い継続率とリピートを支える体感力</div>
+        <div class="cd-loc">香川県のサロン様（サロン内観写真を冒頭に、施術イメージ写真1枚を掲載予定）</div>
+        <ul class="qa">
+          <li>導入前後で何が一番変わりましたか</li>
+          <li>施術単価はどのように変化しましたか</li>
+          <li>お客様の満足度はどうですか</li>
+          <li>お客様の継続率に変化はありますか</li>
+          <li>スタッフの研修・習得はスムーズでしたか</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-box">顔写真の掲載は各サロン様の意向に応じて可否確認。難しい場合は施術写真・内観写真のみで構成し、タイトル訴求（客単価アップ等）を目立たせる設計にフォールバックします。</div>
+  </div>
+
+  <!-- ===== PART02: WEB・展示会クリエイティブ ===== -->
+  <div class="sec">
+    <div class="sec-label">PART 02 — WEB・展示会クリエイティブ</div>
+    <div class="sec-title">WEB公開スケジュールとクリエイティブ方針</div>
+    <div class="flow">
+      <div class="step">① 記事タイトル確定</div><div class="arrow">→</div>
+      <div class="step">② サロン取材・素材収集</div><div class="arrow">→</div>
+      <div class="step">③ WEBページ先行公開（9月中旬）</div><div class="arrow">→</div>
+      <div class="step">④ Meta広告配信開始</div><div class="arrow">→</div>
+      <div class="step">⑤ 雑誌発行（10/10）</div><div class="arrow">→</div>
+      <div class="step">⑥ BWJ大阪会期</div>
+    </div>
+    <table class="spec">
+      <tr><th>WEBページ</th><td>記事内容に沿った高中低周波訴求＋展示会体験予約への誘導。ストアーズの申込ボタンを設置し、フォームのヒアリング項目を拡充</td></tr>
+      <tr><th>投資補助金情報</th><td>紙面には入れず、Web専用コンテンツとしてSEO目的で掲載（対象製品・補助率などの検索流入を狙う）</td></tr>
+      <tr><th>デザイン統一</th><td>記事・WEB・SNS広告・予約ページの内容・デザインをできる限り統一し、遷移後の離脱を防止</td></tr>
+      <tr><th>展示会クリエイティブ</th><td>色はティファニーブルーを踏襲。機器・クオカード訴求は強く出しすぎず、体感訴求をメインに</td></tr>
+    </table>
+  </div>
+
+  <!-- ===== PART03: Meta広告設計V2 ===== -->
+  <div class="sec">
+    <div class="sec-label">PART 03 — Meta広告設計 V2</div>
+    <div class="sec-title">BWJ大阪集客のためのMeta広告 運用設計（ブラッシュアップ版）</div>
+    <div class="decided-box">
+      <b>制作方針MTGでの確定事項：</b> クリエイティブは<b>ブースイメージ写訴求</b>を主軸（機械写真より前回実績が良好）。SNS広告キャプションは「プロフィールリンクから」を廃止し<b>「タップして予約」＋予約ページへ直リンク</b>に変更。配信エリアは<b>大阪府中心</b>に確定。遷移先はWEB記事とストアーズ予約フォームの2つへ自動配分配信。
+    </div>
+
+    <div class="ad-panel">
+      <div class="ad-panel-head"><span class="budget">¥100,000</span><span class="label">記事プラン内 広告関連費（税抜）</span></div>
+      <div class="ad-grid">
+        <div class="item"><div class="k">予算内訳</div><div class="v">広告費 ¥80,000 ＋ 運用費・クリエイティブ制作費 ¥20,000</div></div>
+        <div class="item"><div class="k">配信開始</div><div class="v">WEBページ公開後、即時開始（9月中旬目安）</div></div>
+        <div class="item"><div class="k">配信エリア</div><div class="v">大阪府中心</div></div>
+        <div class="item"><div class="k">遷移先</div><div class="v">①今回作成するWEB記事　②ストアーズ予約フォーム　の2遷移先へ自動配分配信</div></div>
+        <div class="item"><div class="k">CTA文言</div><div class="v">「タップして予約」（プロフィールリンク表現は廃止し直リンク化）</div></div>
+        <div class="item"><div class="k">来場特典訴求</div><div class="v">クオカード（500〜1,000円）プレゼントを軽めに訴求</div></div>
+        <div class="item"><div class="k">配信媒体</div><div class="v">Meta（Instagram／Facebook）／LINE配信と連携</div></div>
+      </div>
+    </div>
+
+    <div class="sec-label" style="margin-top:8px;">クリエイティブ方針</div>
+    <div class="sec-lead" style="margin-bottom:14px;">前回実績で反応が良かった「ブースイメージ主体」の構成を採用。機械そのものを大きく見せず、ティファニーブルーの背景・トーンで統一したビジュアルにタイトル訴求を重ねます。</div>
+    <div class="creative-mock">
+      <div class="cm-card">
+        <div class="cm-frame sq">
+          <div class="cm-booth">ブースイメージ写真<br>（ティファニーブルー背景）</div>
+          <div class="cm-copy">世界特許体感へ。<br>タップして予約</div>
+        </div>
+        <div class="cm-label">1:1（フィード用）</div>
+      </div>
+      <div class="cm-card">
+        <div class="cm-frame v45">
+          <div class="cm-booth">ブースイメージ写真<br>（縦長トリミング）</div>
+          <div class="cm-copy">タップして<br>予約</div>
+        </div>
+        <div class="cm-label">4:5（フィード／リール用）</div>
+      </div>
+    </div>
+
+    <table class="spec tier-table">
+      <tr><th class="t1">配信エリア</th><td>大阪府中心（大阪市24区を最優先に、府内全域を配信対象とする）</td></tr>
+      <tr><th>遷移先の自動配分</th><td>①今回作成するWEB記事　②ストアーズ予約フォーム　の2つを遷移先として設定し、Metaの自動配分配信でCTAごとの反応を見ながら配分を最適化</td></tr>
+      <tr><th>予算配分</th><td>広告費¥80,000は上記2遷移先へ自動配分。残り¥20,000は運用（配信調整・レポーティング）とクリエイティブ制作（ブースイメージ写真加工等）に充当</td></tr>
+    </table>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="n">〜¥7,200</div><div class="u">CPA目安（過去実績レンジ）</div></div>
+      <div class="kpi-card"><div class="n">30〜100件</div><div class="u">体験予約 送客目安</div></div>
+      <div class="kpi-card"><div class="n">大阪府中心</div><div class="u">配信エリア</div></div>
+    </div>
+    <div class="note-box">ブースイメージ訴求はフォレストシンフォニー等の過去実績でも単価効率が良い傾向。ただしシミケア等の商材ニーズの高さが要因の可能性もあるため、配信開始後は「ブースイメージ」と「機器訴求」の2パターンでABテストし、初動データを見て予算配分を最適化する運用を推奨します。</div>
+  </div>
+
+  <!-- ===== まとめ ===== -->
+  <div class="sec">
+    <div class="sec-label">SUMMARY</div>
+    <div class="sec-title">再提案にあたりご確認・ご相談したい事項</div>
+    <div class="action-list">
+      <ul class="check">
+        <li><b>メインタイトル</b>：「世界特許体感へ」「高中低周波トリプル/同時出力」の表現最終確定（高周波＋中低周波 or トリプル出力の言い回し）</li>
+        <li><b>取材先2店舗</b>：千葉・香川サロンへのヒアリング項目送付・素材収集を<b>8/14（金）</b>目安で依頼</li>
+        <li><b>顔写真の掲載可否</b>：取材先サロン様への事前確認</li>
+        <li><b>クオカード金額</b>：500円／1,000円のどちらで訴求するか確定</li>
+        <li><b>WEB公開日</b>：9月中旬の具体日程確定（雑誌発行10/10に先行）</li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">株式会社新東通信　エステティック通信編集部　CONFIDENTIAL — 社外秘</div>
+
+</body>
+</html>
